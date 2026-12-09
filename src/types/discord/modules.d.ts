@@ -1,3 +1,4 @@
+import type {Guild, User} from "./index";
 import {ForwardRefExoticComponent, MemoExoticComponent, JSX} from "react";
 
 export type ClassModule = Record<string, string>;
@@ -33,6 +34,7 @@ export interface DiscordPermissions {
     ADMINISTRATOR: 8n;
     ATTACH_FILES: 32768n;
     BAN_MEMBERS: 4n;
+    BYPASS_SLOWMODE: 4503599627370496n;
     CHANGE_NICKNAME: 67108864n;
     CONNECT: 1048576n;
     CREATE_EVENTS: 17592186044416n;
@@ -56,6 +58,7 @@ export interface DiscordPermissions {
     MODERATE_MEMBERS: 1099511627776n;
     MOVE_MEMBERS: 16777216n;
     MUTE_MEMBERS: 4194304n;
+    PIN_MESSAGES: 2251799813685248n;
     PRIORITY_SPEAKER: 256n;
     READ_MESSAGE_HISTORY: 65536n;
     REQUEST_TO_SPEAK: 4294967296n;
@@ -68,7 +71,6 @@ export interface DiscordPermissions {
     SPEAK: 2097152n;
     STREAM: 512n;
     USE_APPLICATION_COMMANDS: 2147483648n;
-    USE_CLYDE_AI: 140737488355328n;
     USE_EMBEDDED_ACTIVITIES: 549755813888n;
     USE_EXTERNAL_APPS: 1125899906842624n;
     USE_EXTERNAL_EMOJIS: 262144n;
@@ -80,4 +82,14 @@ export interface DiscordPermissions {
     VIEW_CHANNEL: 1024n;
     VIEW_CREATOR_MONETIZATION_ANALYTICS: 2199023255552n;
     VIEW_GUILD_ANALYTICS: 524288n;
+}
+
+export interface ImageResolver {
+    getUserAvatarURL(user: User): string;
+    getGuildIconURL(guild: Guild): string;
+}
+
+export interface UserModalOpener {
+    openUserProfileModal(options: {userId: string; guildId?: string;}): void;
+    closeUserProfileModal(): void;
 }

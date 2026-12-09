@@ -1,4 +1,4 @@
-import {Manifest} from "@betterdiscord/manifest";
+import type {Manifest} from "@betterdiscord/manifest";
 
 const manifest: Manifest = {
     info: {
@@ -9,31 +9,25 @@ const manifest: Manifest = {
             github_username: "zerebos",
             twitter_username: "IAmZerebos"
         }],
-        version: "0.3.0",
-        description: "Allows you to view a user's permissions. Thanks to Noodlebox for the idea!",
+        version: "1.0.1",
+        description: "Allows you to view all the permissions for users, servers, and channels!",
         github: "https://github.com/zerebos/BetterDiscordAddons/tree/master/Plugins/PermissionsViewer",
         github_raw: "https://raw.githubusercontent.com/zerebos/BetterDiscordAddons/master/Plugins/PermissionsViewer/PermissionsViewer.plugin.js"
     },
-    changelog: [
-        {
-            title: "What's New?",
-            type: "added",
-            items: [
-                "Plugin no longer depends on ZeresPluginLibrary!",
-                "Popout permissions updated to match Discord's new style."
-            ]
-        },
-        {
-            title: "Fixes",
-            type: "fixed",
-            items: [
-                "The main startup error has finally been fixed!",
-                "Fixed an issue where localization wouldn't process correctly.",
-                "Permissions should now show properly on the new user popouts.",
-                "Modals should now close when pressing Escape."
-            ]
-        }
-    ],
+    changelog: {
+        // banner: "https://github.com/user-attachments/assets/a9cd5ef8-35fa-446e-8839-1b9cb1dc8962",
+        blurb: "Sorry for the delay in fixing, but I wanted to wait for the underlying issue to be fixed in Discord's code instead of patching around it. This update should fix all the issues with permissions showing up incorrectly and not showing up in popouts.",
+        changes: [
+            {
+                title: "What's Fixed?",
+                type: "fixed",
+                items: [
+                    "Permissions should appear in popouts again.",
+                    "Context menu entries should show the modal when clicked.",
+                ]
+            }
+        ]
+    },
     config: [
         {
             type: "switch",
@@ -48,14 +42,10 @@ const manifest: Manifest = {
             value: true
         },
         {
-            type: "radio",
-            id: "displayMode",
-            name: "Modal Display Mode",
-            value: "compact",
-            options: [
-                {name: "Cozy", value: "cozy"},
-                {name: "Compact", value: "compact"}
-            ]
+            type: "switch",
+            id: "showNeutral",
+            name: "Show Neutral Permissions",
+            value: false
         }
     ],
     strings: {
@@ -137,8 +127,9 @@ const manifest: Manifest = {
                     name: "Context Menu Button",
                     note: "Adds a button to view the permissions modal to select context menus."
                 },
-                displayMode: {
-                    name: "Modal Display Mode"
+                showNeutral: {
+                    name: "Show Neutral Permissions",
+                    note: "Whether to show permissions that are neither allowed nor denied."
                 }
             }
         },
@@ -153,12 +144,32 @@ const manifest: Manifest = {
             },
             settings: {
                 popouts: {
-                    name: "Показать во всплывающих окнах", 
+                    name: "Показать во всплывающих окнах",
                     note: "Отображает полномочия пользователя в их всплывающем окне, аналогичном ролям."
                 },
                 contextMenus: {
                     name: "Кнопка контекстного меню",
                     note: "Добавить кнопку для отображения полномочий с помощью контекстных меню."
+                }
+            }
+        },
+        nl: {
+            contextMenuLabel: "Permissies",
+            popoutLabel: "Permissies",
+            modal: {
+                header: "{{name}}'s Permissies",
+                rolesLabel: "Rollen",
+                permissionsLabel: "Permissies",
+                owner: "@eigenaar"
+            },
+            settings: {
+                popouts: {
+                    name: "Toon in Popouts",
+                    note: "Toont de totale rechten van een gebruiker in zijn pop-out, vergelijkbaar met rollen."
+                },
+                contextMenus: {
+                    name: "Contextmenuknop",
+                    note: "Voegt een knop toe om de machtigingsmodaliteit voor het selecteren van contextmenu's te bekijken."
                 }
             }
         }

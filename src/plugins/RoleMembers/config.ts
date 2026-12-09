@@ -1,4 +1,4 @@
-import {Manifest} from "@betterdiscord/manifest";
+import type {Manifest} from "@betterdiscord/manifest";
 
 const manifest: Manifest = {
     info: {
@@ -7,15 +7,22 @@ const manifest: Manifest = {
             name: "Zerebos",
             discord_id: "249746236008169473",
             github_username: "zerebos",
-            twitter_username: "IAmZerebos"
+            twitter_username: "IAmZerebos",
+            link: "https://zerebos.com/links"
         }],
-        version: "0.1.24",
+        version: "0.2.1",
         description: "Allows you to see the members of each role on a server.",
         github: "https://github.com/zerebos/BetterDiscordAddons/tree/master/Plugins/RoleMembers",
         github_raw: "https://raw.githubusercontent.com/zerebos/BetterDiscordAddons/master/Plugins/RoleMembers/RoleMembers.plugin.js"
     },
     changelog: [
-        {title: "Hot Fix", type: "fixed", items: ["The settings panel will now reflect your actual settings!"]},
+        {
+            title: "Quick Fix",
+            type: "fixed",
+            items: [
+                "Fixed the modal not showing up for some users."
+            ]
+        },
     ],
     config: [
         {
